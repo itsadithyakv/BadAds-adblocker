@@ -42,7 +42,7 @@ content/
   content.js             isolated world: trusted clicks, overlay detection
 ui/
   options/         toolbar popup
-  shared/          theme tokens, ZT Nature, toasts
+  shared/          theme tokens, toasts
 tests/
   policy.test.js   scenario tests for policy.js
 tools/
@@ -52,7 +52,6 @@ tools/
 store/
   listing.md       Chrome Web Store text
   screenshots/     1280x800 store screenshots
-fonts/             ZT Nature (woff2)
 ```
 
 ## How a decision is made

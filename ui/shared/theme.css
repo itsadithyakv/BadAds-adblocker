@@ -1,40 +1,12 @@
-/* BadAds design tokens: soft neumorphic surfaces, one orange, ZT Nature.
+/* BadAds design tokens: soft neumorphic surfaces, one orange, system type.
    Light is the default; <html data-theme="dark"> switches every token. */
 
-@font-face {
-    font-family: "ZT Nature";
-    src: url("../../fonts/ZTNature-Light.woff2") format("woff2");
-    font-weight: 300;
-    font-display: block;
-}
-@font-face {
-    font-family: "ZT Nature";
-    src: url("../../fonts/ZTNature-Regular.woff2") format("woff2");
-    font-weight: 400;
-    font-display: block;
-}
-@font-face {
-    font-family: "ZT Nature";
-    src: url("../../fonts/ZTNature-Medium.woff2") format("woff2");
-    font-weight: 500;
-    font-display: block;
-}
-@font-face {
-    font-family: "ZT Nature";
-    src: url("../../fonts/ZTNature-Bold.woff2") format("woff2");
-    font-weight: 700;
-    font-display: block;
-}
-@font-face {
-    font-family: "ZT Nature";
-    src: url("../../fonts/ZTNature-ExtraBold.woff2") format("woff2");
-    font-weight: 800;
-    font-display: block;
-}
 
 :root {
     color-scheme: light;
-    --font: "ZT Nature", "Helvetica Neue", "Segoe UI", system-ui, sans-serif;
+    /* System fonts only: nothing to license or download. */
+    --font: "Segoe UI Variable Display", "Segoe UI", -apple-system, BlinkMacSystemFont, "SF Pro Display",
+        "Helvetica Neue", Roboto, system-ui, sans-serif;
 
     /* One surface; depth comes from light (top-left) and shadow (bottom-right). */
     --bg: #f3eee9;

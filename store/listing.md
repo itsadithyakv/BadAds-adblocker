@@ -87,4 +87,4 @@ Both are 24-bit PNG with no alpha. Regenerate with `node tools/build-assets.js p
 
 ## Upload package
 
-`node tools/build-assets.js` does not build the zip. Package only the runtime files: `manifest.json`, `worker/`, `content/`, `ui/`, `fonts/`, and `icons/logo{On,Off}{16,32,48,128}.png`.
+`node tools/build-assets.js` does not build the zip. Package only the runtime files: `manifest.json`, `worker/`, `content/`, `ui/`, and `icons/logo{On,Off}{16,32,48,128}.png`.

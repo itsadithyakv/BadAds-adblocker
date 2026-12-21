@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <style>
+  /* Uses a local, git-ignored copy of ZT Nature if present; falls back to Segoe UI. */
   @font-face { font-family: "ZT Nature"; src: url("../fonts/ZTNature-Bold.woff2") format("woff2"); font-weight: 700; }
   html, body { margin: 0; background: transparent; }
   .icon {
@@ -30,7 +31,7 @@
   .glyph {
     position: relative;
     color: #fff;
-    font: 700 calc(var(--s) * var(--g, 0.72)) / 1 "ZT Nature", sans-serif;
+    font: 700 calc(var(--s) * var(--g, 0.72)) / 1 "ZT Nature", "Segoe UI", system-ui, sans-serif;
     letter-spacing: -0.07em;
     transform: translate(calc(var(--s) * 0.015), calc(var(--s) * -0.045));
     text-shadow: 0 calc(var(--s) * 0.015) calc(var(--s) * 0.03) rgba(140, 40, 0, 0.25);
