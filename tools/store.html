@@ -1,0 +1,91 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<!-- Chrome Web Store screenshot frames (1280x800). Rendered by build-assets.js
+     around real captures of the extension in tools/captures/. -->
+<link rel="stylesheet" href="../ui/shared/theme.css">
+<style>
+  * { box-sizing: border-box; }
+  html, body { margin: 0; width: 1280px; height: 800px; overflow: hidden; background: var(--bg); }
+  body { font-family: var(--font); color: var(--ink); -webkit-font-smoothing: antialiased; }
+
+  .frame { position: relative; width: 1280px; height: 800px; display: grid; grid-template-columns: 520px 1fr; align-items: center; padding: 0 96px 0 110px; }
+  .frame { color: var(--ink); background: var(--bg); }
+  .frame.wide { grid-template-columns: 430px 1fr; }
+
+  .mark { position: absolute; top: 56px; left: 110px; width: 52px; height: 52px; border-radius: 14px; }
+  h1 { margin: 0; font-size: 76px; font-weight: 800; letter-spacing: -0.045em; line-height: 0.98; }
+  h1 em { font-style: normal; color: var(--orange); }
+  p { margin: 26px 0 0; font-size: 24px; line-height: 1.35; color: var(--ink-3); max-width: 420px; }
+  kbd { font: 700 20px var(--font); padding: 6px 12px; border-radius: 12px; background: var(--bg); box-shadow: var(--raise-sm); color: var(--ink); }
+
+  .stage { position: relative; height: 800px; display: flex; align-items: center; justify-content: center; gap: 28px; }
+  .popup { height: 660px; border-radius: 30px; box-shadow: -14px -14px 34px var(--hi), 18px 22px 48px var(--lo); }
+  .popup.small { height: 500px; border-radius: 24px; }
+  .page { width: 560px; border-radius: 22px; box-shadow: -14px -14px 34px var(--hi), 18px 22px 48px var(--lo); }
+
+  .dark { --bg: #25211e; --hi: rgba(255, 244, 232, 0.06); --lo: rgba(0, 0, 0, 0.6); --ink: #f5eee7; --ink-3: #a39689; }
+  .frame:not([data-shot]) { display: none; }
+</style>
+</head>
+<body>
+  <!-- 1: hero -->
+  <section class="frame" data-n="1">
+    <img class="mark" src="../icons/logoOn.png" alt="">
+    <div>
+      <h1>Popups,<br><em>closed.</em></h1>
+      <p>Hijack tabs, popunders and tab-unders. Your own links still open.</p>
+    </div>
+    <div class="stage"><img class="popup" src="captures/popup-light.png" alt=""></div>
+  </section>
+
+  <!-- 2: in-page notice -->
+  <section class="frame" data-n="2">
+    <img class="mark" src="../icons/logoOn.png" alt="">
+    <div>
+      <h1>You stay<br><em>on the page.</em></h1>
+      <p>A small notice says what was blocked. Wanted it? Tap Open.</p>
+    </div>
+    <div class="stage"><img class="page" src="captures/page-notice.png" alt=""></div>
+  </section>
+
+  <!-- 3: trust -->
+  <section class="frame" data-n="3">
+    <img class="mark" src="../icons/logoOn.png" alt="">
+    <div>
+      <h1>Trust a site<br><em>in one tap.</em></h1>
+      <p>Sites you trust open popups as usual. Undo anytime.</p>
+    </div>
+    <div class="stage"><img class="popup" src="captures/popup-trust.png" alt=""></div>
+  </section>
+
+  <!-- 4: pause -->
+  <section class="frame wide" data-n="4">
+    <img class="mark" src="../icons/logoOn.png" alt="">
+    <div>
+      <h1>One button.</h1>
+      <p>Pause and resume from the popup, or press <kbd>Alt</kbd> <kbd>Shift</kbd> <kbd>B</kbd></p>
+    </div>
+    <div class="stage">
+      <img class="popup small" src="captures/popup-light.png" alt="">
+      <img class="popup small" src="captures/popup-paused.png" alt="">
+    </div>
+  </section>
+
+  <!-- 5: dark -->
+  <section class="frame dark" data-n="5">
+    <img class="mark" src="../icons/logoOn.png" alt="">
+    <div>
+      <h1>Light<br><em>or dark.</em></h1>
+      <p>Switch with one tap. The notice follows along.</p>
+    </div>
+    <div class="stage"><img class="popup" src="captures/popup-dark.png" alt=""></div>
+  </section>
+
+  <script>
+    const n = new URLSearchParams(location.search).get("shot") || "1";
+    document.querySelector(`.frame[data-n="${n}"]`).setAttribute("data-shot", "");
+  </script>
+</body>
+</html>
