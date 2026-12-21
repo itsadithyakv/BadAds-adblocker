@@ -1,0 +1,55 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<style>
+  /* Uses a local, git-ignored copy of ZT Nature if present; falls back to Segoe UI. */
+  @font-face { font-family: "ZT Nature"; src: url("../fonts/ZTNature-Bold.woff2") format("woff2"); font-weight: 700; }
+  html, body { margin: 0; background: transparent; }
+  .icon {
+    --s: 128px;
+    width: var(--s);
+    height: var(--s);
+    border-radius: calc(var(--s) * 0.26);
+    display: grid;
+    place-items: center;
+    position: relative;
+    overflow: hidden;
+    background: linear-gradient(150deg, #ff9035 0%, #ff6600 52%, #f25500 100%);
+  }
+  .icon.off { background: linear-gradient(150deg, #cfc6bd 0%, #ada298 100%); }
+  /* Soft top light, only where there are enough pixels for it to read. */
+  .icon.big::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    background: radial-gradient(120% 70% at 30% 0%, rgba(255,255,255,0.28), transparent 60%);
+    box-shadow: inset 0 calc(var(--s) * -0.03) calc(var(--s) * 0.06) rgba(150, 40, 0, 0.22);
+  }
+  .icon.off.big::before { box-shadow: inset 0 calc(var(--s) * -0.03) calc(var(--s) * 0.06) rgba(60, 40, 20, 0.18); }
+  .glyph {
+    position: relative;
+    color: #fff;
+    font: 700 calc(var(--s) * var(--g, 0.72)) / 1 "ZT Nature", "Segoe UI", system-ui, sans-serif;
+    letter-spacing: -0.07em;
+    transform: translate(calc(var(--s) * 0.015), calc(var(--s) * -0.045));
+    text-shadow: 0 calc(var(--s) * 0.015) calc(var(--s) * 0.03) rgba(140, 40, 0, 0.25);
+  }
+  .icon.small .glyph { text-shadow: none; letter-spacing: -0.04em; }
+</style>
+</head>
+<body>
+  <div class="icon" id="icon"><span class="glyph">b.</span></div>
+  <script>
+    const q = new URLSearchParams(location.search);
+    const size = Number(q.get("size") || 128);
+    const icon = document.getElementById("icon");
+    icon.style.setProperty("--s", size + "px");
+    // Tiny sizes: bigger glyph, no effects, so "b." stays legible in the toolbar.
+    icon.style.setProperty("--g", size <= 16 ? 0.9 : size <= 32 ? 0.8 : 0.72);
+    icon.classList.toggle("off", q.get("state") === "off");
+    icon.classList.add(size <= 32 ? "small" : "big");
+  </script>
+</body>
+</html>

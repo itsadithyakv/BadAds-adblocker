@@ -1,0 +1,73 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<!-- Chrome Web Store promo tiles. ?tile=small (440x280) or ?tile=marquee (1400x560).
+     Rendered by build-assets.js; output has no alpha channel. -->
+<link rel="stylesheet" href="../ui/shared/theme.css">
+<style>
+  * { box-sizing: border-box; }
+  html, body { margin: 0; overflow: hidden; }
+  body { font-family: var(--font); -webkit-font-smoothing: antialiased; }
+  .tile { display: none; position: relative; overflow: hidden; }
+  .tile.on { display: block; }
+
+  /* Small: solid orange, logo + wordmark + one line. Reads at thumbnail size. */
+  .small {
+    width: 440px; height: 280px;
+    background: linear-gradient(150deg, #ff8f33 0%, #ff6600 55%, #f25500 100%);
+    color: #fff;
+    display: none; align-items: center; justify-content: center; flex-direction: column; gap: 16px;
+  }
+  .small.on { display: flex; }
+  .small::before {
+    content: ""; position: absolute; inset: 0;
+    background: radial-gradient(90% 70% at 20% 0%, rgba(255,255,255,0.22), transparent 60%);
+  }
+  .small .row { position: relative; display: flex; align-items: center; gap: 16px; }
+  .small .icon {
+    width: 78px; height: 78px; border-radius: 22px; background: #fff; color: #ff6600;
+    display: grid; place-items: center;
+    font: 700 54px/1 var(--font); letter-spacing: -0.07em;
+    box-shadow: 0 10px 24px -8px rgba(120, 30, 0, 0.45);
+  }
+  .small .icon span { transform: translate(1px, -4px); }
+  .small .word { font-size: 62px; color: #fff; }
+  .small p { position: relative; margin: 0; font-size: 24px; font-weight: 500; letter-spacing: -0.01em; opacity: 0.95; }
+
+  /* Marquee: cream, headline left, real popup right. */
+  .marquee { width: 1400px; height: 560px; background: var(--bg); color: var(--ink); }
+  .marquee .copy { position: absolute; left: 120px; top: 50%; transform: translateY(-50%); }
+  .marquee .word { font-size: 40px; display: flex; align-items: center; gap: 14px; }
+  .marquee .word img { width: 46px; height: 46px; }
+  .marquee h1 { margin: 34px 0 0; font-size: 104px; font-weight: 800; letter-spacing: -0.05em; line-height: 0.95; }
+  .marquee h1 em { font-style: normal; color: var(--orange); }
+  .marquee .popup {
+    position: absolute; right: 150px; top: 56px; width: 380px; border-radius: 30px;
+    box-shadow: -14px -14px 34px var(--hi), 18px 22px 48px var(--lo);
+  }
+</style>
+</head>
+<body>
+  <section class="tile small" data-tile="small">
+    <div class="row">
+      <div class="icon"><span>b.</span></div>
+      <span class="wordmark word">bad<b>Ads.</b></span>
+    </div>
+    <p>Popups, closed.</p>
+  </section>
+
+  <section class="tile marquee" data-tile="marquee">
+    <div class="copy">
+      <div class="word"><img src="../icons/logoOn.png" alt=""><span class="wordmark">bad<b>Ads.</b></span></div>
+      <h1>Popups,<br><em>closed.</em></h1>
+    </div>
+    <img class="popup" src="captures/popup-light.png" alt="">
+  </section>
+
+  <script>
+    const tile = new URLSearchParams(location.search).get("tile") || "small";
+    document.querySelector(`[data-tile="${tile}"]`).classList.add("on");
+  </script>
+</body>
+</html>
